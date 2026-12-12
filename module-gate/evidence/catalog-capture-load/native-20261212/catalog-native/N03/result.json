@@ -1,0 +1,56 @@
+{
+  "admission_sha256": "e2e5bf3b054690ab277cfcbd07f0ec2baa93ea481ad68a9ee0c868752296f9b1",
+  "case": "N03",
+  "controller": "f697828781df43bafa7bcf4ea47e19b83946b89ce53017ac04f98c99cf664160",
+  "elf": "4fca6d0ab86107e6176fa0d13083637b656c14712427df9ee9547035c8dddff9",
+  "free_bytes_after": 153828548608,
+  "input": "f6e0dd554a91931cc8e048e775a666dacd777f0c1c3285abed6773ec15f21eeb",
+  "seconds": 3.6597581390001324,
+  "source": "930eac83a32d3e72bc20476ae30f97fa054f59a8394bcdfc97ff7bdad94f0d0f",
+  "status": "PASS",
+  "workers": [
+    {
+      "command": [
+        "/home/et16/work/xadb/artifacts/pr73-catalog-native-20261212/run/xadb-engine-tests",
+        "--exact",
+        "storage::wal_io::bootstrap::doublewrite_install::mutable_storage::plan4_recovery::tests::catalog_create::catalog_create_native_worker",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cut": "A_CREATE_UNKNOWN_AFTER_SYNC",
+      "cut_resources": {
+        "fd_peak": 6,
+        "handles": 1,
+        "peak": 3
+      },
+      "exit_code": -9,
+      "externally_killed": true,
+      "lsn": 9,
+      "phase": "produce",
+      "pid": 102737
+    },
+    {
+      "base": {
+        "base_sha256": "fc296d64ff3d2b4b594ee0e6a0c49fad3d9bb19e2b16e6acb35d71edd6ea1943",
+        "capture": 9,
+        "current_sha256": "29f6537be08e8ce59a9201ae910fa826645c4b4f19c07635bad312db665376e4",
+        "epoch": 2
+      },
+      "command": [
+        "/home/et16/work/xadb/artifacts/pr73-catalog-native-20261212/run/xadb-engine-tests",
+        "--exact",
+        "storage::wal_io::bootstrap::doublewrite_install::mutable_storage::plan4_recovery::tests::catalog_create::catalog_create_native_worker",
+        "--ignored",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cut": null,
+      "exit_code": 0,
+      "externally_killed": false,
+      "lsn": 15,
+      "phase": "recover",
+      "pid": 102741
+    }
+  ]
+}

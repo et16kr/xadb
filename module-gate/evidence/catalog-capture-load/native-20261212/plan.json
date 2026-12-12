@@ -1,0 +1,91 @@
+{
+  "attempts_per_case": 1,
+  "base": "bf46270030c1d5585af6643dde13819e28a437a6",
+  "binary_build": [
+    "cargo",
+    "test",
+    "--locked",
+    "-p",
+    "xadb-engine",
+    "--lib",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "budget": {
+    "address_space_bytes": 1073741824,
+    "artifact_bytes": 1073741824,
+    "audit_seconds": 1,
+    "database_bytes": 33554432,
+    "fd_peak": 6,
+    "file_peak": 3,
+    "free_floor_bytes": 64424509440,
+    "output_bytes": 8388608,
+    "snapshot_bytes": 134217728,
+    "trace_bytes": 4194304,
+    "wall_seconds": 30,
+    "worker_seconds": 29
+  },
+  "cases": [
+    "N01",
+    "N02",
+    "N03"
+  ],
+  "commit": "cebaef5fbc8d65932cdba56ef20de9f779a70aac",
+  "controller_sha256": "f697828781df43bafa7bcf4ea47e19b83946b89ce53017ac04f98c99cf664160",
+  "input_identity": "ce90b190c631d8a8e48b49dbec64c7358dd6aacb6aed2dd4f5f9d8573fefb7fb",
+  "input_sha256": "f6e0dd554a91931cc8e048e775a666dacd777f0c1c3285abed6773ec15f21eeb",
+  "reason": "PR 73 changes catalog/read.rs select before capture, plus full lookup and load operation. Every native recovery calls query via lookup_catalog (N01 committed T/U, N02 rollback, N03 outcome after sync). Only the three pending CAT native cases. No repeat of completed non-native tests.",
+  "schedule": {
+    "N01": [
+      [
+        9,
+        null,
+        "A_CREATE_ACK_T"
+      ],
+      [
+        19,
+        9,
+        "A_CREATE_ACK_U"
+      ],
+      [
+        25,
+        19,
+        null
+      ]
+    ],
+    "N02": [
+      [
+        8,
+        null,
+        "A_CREATE_BEFORE_CATALOG_HOME"
+      ],
+      [
+        10,
+        8,
+        "A_CREATE_AFTER_CLR_DURABLE"
+      ],
+      [
+        16,
+        10,
+        null
+      ]
+    ],
+    "N03": [
+      [
+        9,
+        null,
+        "A_CREATE_UNKNOWN_AFTER_SYNC"
+      ],
+      [
+        15,
+        9,
+        null
+      ]
+    ]
+  },
+  "selector": "storage::wal_io::bootstrap::doublewrite_install::mutable_storage::plan4_recovery::tests::catalog_create::catalog_create_native_worker",
+  "source_fingerprint": "930eac83a32d3e72bc20476ae30f97fa054f59a8394bcdfc97ff7bdad94f0d0f",
+  "source_manifest_sha256": "2a8a93af63f45357fb1ee4849b3e15999eb6700f77405b705d638d8348cd3f9b",
+  "stop_on_first_failure": true,
+  "tree": "98f721e90c9b76c9ed546bd2da28b2823a5e1b7d"
+}

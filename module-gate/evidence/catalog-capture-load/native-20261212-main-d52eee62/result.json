@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "source_commit": "42b3562e79f188bee30a079385739eaa84e2bb2c",
+  "source_tree": "bc5eb925b3083380ef1a92d302d03630e7b85912",
+  "source": "a6df916288594539d8421667e153b87262c222766dc3bc00702183d44eded559",
+  "source_identity_scheme": "SHA-256 of catalog-source-admission/source-sha256.json, a sorted JSON map of paths to SHA-256 digests.",
+  "source_manifest_sha256": "004d36c50a4e1ff821a80bf2ae509018a552ec2d67248e2dc782e44ae1433a1a",
+  "elf": "ae865ad5f1b55a8591badb373bfc629092f1b6f7589e27e0d0dbd5c9c2a18a91",
+  "input_identity": "56e3a52b347c269c5289b0a483bb79329b8f2fe8d2b3811a9963395ae17fd4c5",
+  "controller": "f697828781df43bafa7bcf4ea47e19b83946b89ce53017ac04f98c99cf664160",
+  "input": "f6e0dd554a91931cc8e048e775a666dacd777f0c1c3285abed6773ec15f21eeb",
+  "admission_sha256": "eb28b8446ad2f2e3d3eab82923ebc8488b57c63b61012aadfdc7b1f20f92f74d",
+  "cases": [
+    {
+      "case": "N01",
+      "status": "PASS",
+      "seconds": 6.888015857000028,
+      "workers": 3,
+      "log": "module-gate/evidence/catalog-capture-load/native-20261212-main-d52eee62/catalog-native/N01/result.json",
+      "log_sha256": "cedb9ef368e627567af882f613efa4cf9aa59982bdd1e833fcbbdbc99b52d2a9"
+    },
+    {
+      "case": "N02",
+      "status": "PASS",
+      "seconds": 4.651683440999477,
+      "workers": 3,
+      "log": "module-gate/evidence/catalog-capture-load/native-20261212-main-d52eee62/catalog-native/N02/result.json",
+      "log_sha256": "8fef97516b86cfb98653345e3eb223ddb019cc3813430e959b013fcacc051ead"
+    },
+    {
+      "case": "N03",
+      "status": "PASS",
+      "seconds": 3.7366665070003364,
+      "workers": 2,
+      "log": "module-gate/evidence/catalog-capture-load/native-20261212-main-d52eee62/catalog-native/N03/result.json",
+      "log_sha256": "bcee23b6efad7e9836d35318a395ff3b45a14be437ff42ea7d004fa2fc055afb"
+    }
+  ],
+  "attempts_per_case": 1,
+  "scope": "After recovery, query calls prepare_catalog before Full lookup. Evicted page loading and the protected set are covered separately by CEV.",
+  "reviewed_by": "/root/cat_native_review",
+  "independent_review_sha256": "951cae0e24c043f93a3b0a213ffdf4b20a5a863f033c075d4f025635521810a4",
+  "artifact_manifest_sha256": "8ac4b45115631ae20d8b3ac91b8f5fb84a11e964ed1ca07f08cb5a6a8642461f",
+  "retained_local": "artifacts/pr73-catalog-native-20261212/latest-main/run",
+  "retained_contents": "Original traces, controller logs, worker receipts, databases, snapshots, build logs and per-file manifests. The exported source, target and ELF are temporary."
+}

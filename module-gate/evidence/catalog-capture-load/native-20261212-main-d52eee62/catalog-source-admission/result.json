@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "commit": "42b3562e79f188bee30a079385739eaa84e2bb2c",
+  "tree": "bc5eb925b3083380ef1a92d302d03630e7b85912",
+  "source": "a6df916288594539d8421667e153b87262c222766dc3bc00702183d44eded559",
+  "elf": "ae865ad5f1b55a8591badb373bfc629092f1b6f7589e27e0d0dbd5c9c2a18a91",
+  "gate_input_identity": "56e3a52b347c269c5289b0a483bb79329b8f2fe8d2b3811a9963395ae17fd4c5",
+  "files": 7489,
+  "selector": "storage::wal_io::bootstrap::doublewrite_install::mutable_storage::plan4_recovery::tests::catalog_create::catalog_create_native_worker",
+  "basis": "Verified the complete Git input set and blob identity, locked test-profile build, exact controller and binary, oracle corpus, schedule and budgets. Static admission only.",
+  "build_env": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TARGET_DIR": "<run>/target"
+  },
+  "build_cwd": "<run>/source"
+}

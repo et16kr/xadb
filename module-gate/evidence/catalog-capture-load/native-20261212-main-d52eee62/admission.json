@@ -1,0 +1,42 @@
+{
+  "binary_sha256": "ae865ad5f1b55a8591badb373bfc629092f1b6f7589e27e0d0dbd5c9c2a18a91",
+  "budget": {
+    "address_space_bytes": 1073741824,
+    "artifact_bytes": 1073741824,
+    "audit_seconds": 1,
+    "database_bytes": 33554432,
+    "fd_peak": 6,
+    "file_peak": 3,
+    "free_floor_bytes": 64424509440,
+    "output_bytes": 8388608,
+    "snapshot_bytes": 134217728,
+    "trace_bytes": 4194304,
+    "wall_seconds": 30,
+    "worker_seconds": 29
+  },
+  "cases": [
+    "N01",
+    "N02",
+    "N03"
+  ],
+  "commit": "42b3562e79f188bee30a079385739eaa84e2bb2c",
+  "controller_sha256": "f697828781df43bafa7bcf4ea47e19b83946b89ce53017ac04f98c99cf664160",
+  "evidence": {
+    "catalog-source-admission/build.jsonl": "738a1ada167c7ca612b484720efcb76b1888558caa2299381ac8f61a9c056e24",
+    "catalog-source-admission/build.log": "1182c55b7162ca304c1e1313b56049114daded6690feb1cab4f4784bc0d006a4",
+    "catalog-source-admission/independent-pre.md": "315a6d8027626d09b69ce4cfc4758fb3c3b76882baedc91e501623046581d8be",
+    "catalog-source-admission/result.json": "b0aef16514ff09835a9d7f67ca12280a9ca5a79f2556fee814d639d70e4e8073",
+    "catalog-source-admission/source-sha256.json": "a6df916288594539d8421667e153b87262c222766dc3bc00702183d44eded559",
+    "catalog-source-admission/toolchain.log": "de208b31b8a4ed666d4c475f04f879ff1b2528542472abd0bb176f6b81a931e3",
+    "plan.json": "a712fe6e032f2b659870145ac6d9cce7f54467c99ac1ed90233c8c4fc9e0f43c"
+  },
+  "independent": true,
+  "input_identity": "56e3a52b347c269c5289b0a483bb79329b8f2fe8d2b3811a9963395ae17fd4c5",
+  "input_sha256": "f6e0dd554a91931cc8e048e775a666dacd777f0c1c3285abed6773ec15f21eeb",
+  "reviewer": "/root/cat_native_review",
+  "selector": "storage::wal_io::bootstrap::doublewrite_install::mutable_storage::plan4_recovery::tests::catalog_create::catalog_create_native_worker",
+  "source_fingerprint": "a6df916288594539d8421667e153b87262c222766dc3bc00702183d44eded559",
+  "source_manifest_sha256": "004d36c50a4e1ff821a80bf2ae509018a552ec2d67248e2dc782e44ae1433a1a",
+  "status": "ACCEPTED",
+  "tree": "bc5eb925b3083380ef1a92d302d03630e7b85912"
+}
