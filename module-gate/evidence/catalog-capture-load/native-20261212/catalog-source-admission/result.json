@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "commit": "cebaef5fbc8d65932cdba56ef20de9f779a70aac",
+  "tree": "98f721e90c9b76c9ed546bd2da28b2823a5e1b7d",
+  "source": "930eac83a32d3e72bc20476ae30f97fa054f59a8394bcdfc97ff7bdad94f0d0f",
+  "elf": "4fca6d0ab86107e6176fa0d13083637b656c14712427df9ee9547035c8dddff9",
+  "gate_input_identity": "ce90b190c631d8a8e48b49dbec64c7358dd6aacb6aed2dd4f5f9d8573fefb7fb",
+  "files": 7487,
+  "selector": "storage::wal_io::bootstrap::doublewrite_install::mutable_storage::plan4_recovery::tests::catalog_create::catalog_create_native_worker",
+  "basis": "Matched every source file to the Git blob and frozen SHA-256 manifest. Verified locked Cargo test-profile build and binary identity, controller, static oracle corpus, schedule and budgets. No case executed for admission. Prior D2 review at module-gate/evidence/catalog-capture-load/review-r3.md.",
+  "build_env": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_TARGET_DIR": "<run>/target"
+  },
+  "build_cwd": "<run>/source"
+}

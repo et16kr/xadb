@@ -925,5 +925,15 @@
       },
       "log": "2026-11-08 independent read-only D2 (common) of the whole change, code, tests, contract and this record, three rounds by one reviewer run separate from the implementer: module-gate/evidence/catalog-capture-load/review-r1.md (sha256 5e67256b8deccce270f8937d6461e0c61b57b17c0c1b06cccc044caf1c94561e; CONDITIONAL at 814628bd, 2 required: F1 CEV-C01 could not fail and the contract compared 34,452 B without the statement's 48 B against 34,588 B with it, F2 the protected set was untested (M2 survived CEV); R1-R5, N1-N6), review-r2.md (sha256 9324433158795b8bd7dd684b4f640a1dc6e1a1ceb3d420cb4149455f1f0a662a; ACCEPT at f8f4ea89, required 0; R4' uncommitted-CREATE leaf LOAD, N7, N8), review-r3.md (sha256 c4e34f4bd47d46a4f98c99eba1f1e2d1bc307dd20491504813f374825e87413c; ACCEPT at 73a51529 plus this record, required 0; R1 the first mapping's reason named 7 catalog_memory cases and 9 unit cases as select users that stop before select, reworded after r3 from the review's own probe with no case or blob change; N1 SPL-A05 doc comment 'anchor or leaf', left). Reviewer runs: r1 CEV, census 43 (identical to base 0197f199 apart from CEV-C01), related 68 (67 passed, 1 ignored), small-pool 8, revert of the load_catalog call (J01-J03, SPL-A05 fail MissingTarget), M2/M4; r2 CEV 7, census 43, related 68, SPL-A05, M0/M2/M4/M5; r3 this record's 114 unique cases 114 passed 0 ignored at HEAD, census values line for line as base, M0 (J01 from [7], J02-J06, SPL-A05 fail), M2 (only J04), M4 (only J01 evicted=[]), M5 (CEV-C01), single-source exports a and b build, F2 S2W-R10/R11/R21-LIVE pass on export-a, CEV-J01..J06 on both; fmt clean each round. Implementer: related 68 (67 passed, 1 ignored), small-pool 8 (SPL-A01..A06, A10, UNL-L09), census 43 at 0943b9af and f8f4ea89, CEV 8 at 73a51529, J06 fails without the LOAD; clippy -D warnings clean. scripts/dev3_catalog_native.py (CAT) not run: its 60 GiB free-disk floor needs the user's machine."
     }
+  ],
+  "attested": [
+    {
+      "selector": "script:scripts/dev3_catalog_native.py N01 N02 N03",
+      "input_identity": "ce90b190c631d8a8e48b49dbec64c7358dd6aacb6aed2dd4f5f9d8573fefb7fb",
+      "result": "PASS",
+      "log": "module-gate/evidence/catalog-capture-load/native-20261212/result.json",
+      "log_sha256": "551c46919274987f0ca379c1e1a3c43f61f19f223af10f40186c849b8c4e2b91",
+      "reviewed_by": "/root/cat_native_review"
+    }
   ]
 }
