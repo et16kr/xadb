@@ -211,18 +211,12 @@ pub(crate) enum Change<'a> {
     )]
     ReserveOverflow(&'a OverflowReservePlan),
     /// C produces ChunkWrite, one chunk of a Reserved overflow root.
-    #[cfg_attr(
-        not(test),
-        allow(
-            dead_code,
-            reason = "A's overflow INSERT executor (dev3-row-overflow.md O3) constructs it"
-        )
-    )]
     ChunkWrite(&'a ChunkPlan<'a>),
     /// Replay-only RowReserve (contract row-reserve-replay): the three
     /// selectors the original owner chose, bound and checked by the Row
     /// replay arm. From the candidate's single kind-9 after, an INSERT root
-    /// adopts C and the projection, a DELETE root its effect byte and RowId
+    /// adopts C and the projection (overflow uses the total and root-free
+    /// projection with fixed C), a DELETE root its effect byte and RowId
     /// (dev3-row-delete.md#api), an UPDATE root its effect byte, RowId, C'
     /// and projection (dev3-row-update.md#api; its C is the leaf row's);
     /// every other byte is recomputed and compared. Reached only through
@@ -240,17 +234,20 @@ pub(crate) enum Change<'a> {
     },
     /// Observe only; A produces the Forward of an overflow root, which also
     /// checks the pending chain (dev3-row-overflow.md#forward-check).
-    #[cfg_attr(
-        not(test),
-        allow(
-            dead_code,
-            reason = "A's overflow INSERT executor (dev3-row-overflow.md O3) constructs it"
-        )
-    )]
     ForwardOverflow {
         ordinal: usize,
         statement: StatementBoundary,
         chain: &'a ChainImages<'a>,
+    },
+    OverflowCancel {
+        ordinal: usize,
+        chain: &'a ChainImages<'a>,
+        anchor: &'a [u8; PAGE_BYTES],
+    },
+    ChainRetire {
+        ordinal: usize,
+        chain: &'a ChainImages<'a>,
+        anchor: &'a [u8; PAGE_BYTES],
     },
     Cancel {
         ordinal: usize,
@@ -349,6 +346,8 @@ impl Change<'_> {
             | Self::ReserveAdopted { .. } => Operation::Reserve,
             Self::ChunkWrite(_) => Operation::ChunkWrite,
             Self::Forward { .. } | Self::ForwardOverflow { .. } => Operation::Forward,
+            Self::OverflowCancel { .. } => Operation::OverflowCancel,
+            Self::ChainRetire { .. } => Operation::ChainRetire,
             Self::Cancel { .. } => Operation::Cancel,
             Self::RollbackStart { .. } => Operation::RollbackStart,
             Self::Clr { .. } => Operation::Clr,
@@ -452,6 +451,7 @@ struct Prepared<'a, 's> {
     /// UPDATE's new cell C' (dev3-row-update.md#update-shape, 185..=2228);
     /// 0 otherwise.
     new_cell: u16,
+    list_before: u16,
     predecessor: bool,
     ordinal: Option<usize>,
     actor: Option<TxnRef>,
@@ -485,6 +485,11 @@ struct Prepared<'a, 's> {
 impl Prepared<'_, '_> {
     /// The group's shape over its cells C (and C' for UPDATE) and h.
     fn shape(&self) -> Result<super::Shape> {
+        if self.op.list() {
+            return self
+                .op
+                .shape_list(usize::from(self.list_before), self.cell_len);
+        }
         self.op
             .shape_cells(self.row_cell, usize::from(self.new_cell), self.predecessor)
     }
