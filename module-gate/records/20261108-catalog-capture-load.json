@@ -929,10 +929,10 @@
   "attested": [
     {
       "selector": "script:scripts/dev3_catalog_native.py N01 N02 N03",
-      "input_identity": "ce90b190c631d8a8e48b49dbec64c7358dd6aacb6aed2dd4f5f9d8573fefb7fb",
+      "input_identity": "56e3a52b347c269c5289b0a483bb79329b8f2fe8d2b3811a9963395ae17fd4c5",
       "result": "PASS",
-      "log": "module-gate/evidence/catalog-capture-load/native-20261212/result.json",
-      "log_sha256": "551c46919274987f0ca379c1e1a3c43f61f19f223af10f40186c849b8c4e2b91",
+      "log": "module-gate/evidence/catalog-capture-load/native-20261212-main-d52eee62/result.json",
+      "log_sha256": "9e8e9410fcb762cec2aab8ef0570a1c480e379d8fbb2fe84c391de9776918cf2",
       "reviewed_by": "/root/cat_native_review"
     }
   ]
