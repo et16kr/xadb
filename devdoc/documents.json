@@ -3,6 +3,11 @@
   "reference_base": "devdoc",
   "json_document_references": "Registered filenames are document IDs resolved by this catalogue. Markdown uses actual relative paths.",
   "documents": {
+    "scope-002-design-plan.md": {
+      "path": "plans/scope-002-design-plan.md",
+      "role": "plans",
+      "title": "XADB 단일 인스턴스 확장 설계와 구현 순서"
+    },
     "dev3-schedule-baseline.md": {
       "path": "plans/dev3-schedule-baseline.md",
       "role": "plans",

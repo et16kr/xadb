@@ -297,3 +297,34 @@ output는 caller-owned byte slice와 반환한 유효 길이로 다룬다. 실�
 이 첫 single-leaf scan은 한 page의 유한 cell 수 안에서 수행하고 candidate마다 취소를 확인한다. invisible 후보를 output row 수에 포함하지 않아 무한 scan이 되는 batch 설계를 채택하지 않는다. 일반 여러 leaf/Undo chain의 작업 budget·batch API는 별도 미공급 의무로 유지한다. literal row history에서 독립 계산한 순서·q별 visible 집합·own visibility·재시도 key를 oracle로 사용하고 제품의 visible 판정 함수를 expected에 재사용하지 않는다.
 
 필수 신규 인수는 point와 cursor의 같은 결과, old-q/new-q, own write와 revision 무효화, 이전 성공 statement 보존/실패 statement token 종료, OutputTooSmall/취소/FlushRequired 뒤 동일 visible 행 재개, stale generation/schema/open, 원 source capture 경합과 cleanup이다. 적용 가능한 T06-01/02/11/12·C10-10/13 및 DIR03의 실제 연결 사례로 배정한다. 선택 source·fixture·oracle·case는 독립 D2를 수신한 M2 소비자 명세에 동결했으며 문서 작성만으로 시험을 실행하거나 인수를 승격하지 않는다.
+
+<a id="scope-002-row"></a>
+## 08-3·08-4 설계 입력 — 비상주 페이지와 이전 값의 수명
+
+2026-12-12 · [SCOPE-002 후속 순서](../plans/scope-002-design-plan.md#sequence) · **설계 검토용 권고와 반례. 새 동작·형식·시험 결과는 아직 없다.**
+
+### 08-3 실제 실행기 연결 전 검토할 적재 책임
+
+[SPL-A05](dev3-tree-smo.md#automatic-split)는 분할 뒤 18프레임에서 테이블 사용 권한 발급이, [UNL-L09](dev3-tree-smo.md#unlink-u3)는 24프레임에서 Begin이, 28프레임에서 테이블 사용 권한 발급이 `MissingTarget`으로 거절된 이력을 남겼다. 각각의 시험 조건이며 최소 프레임 수를 뜻하지 않는다. 기준 `9d453eb6`에서 쓰기(A)·읽기(B)·공통 저장(C)의 책임을 다음과 같이 검토한다.
+
+| 진입점 | 준비·재개 책임과 판정 |
+| --- | --- |
+| [Row Begin](../../crates/engine/src/storage/wal_io/plan4_retention/row_start.rs) | C의 거래 시작 담당이 Root·해당 Jobs·Status를 읽는 순서와 선택에 필요한 선행 페이지를 열거한다. 비상주 시 필요한 적재, 이미 올린 대상의 교체 방지, flush 후 slot·generation 재검사와 중복 Begin 방지를 설계한다. |
+| [Catalog 조회](../../crates/engine/src/storage/wal_io/plan4_retention/read/catalog.rs)와 테이블 사용 권한 발급 | 전체 조회에서는 C가 anchor·leaf 양쪽을 보호하며 적재한 뒤 읽는 안을 검토한다. 상주 전용 호출은 호출 도중 적재 권한을 늘리지 않는다. 비상주, 검증된 객체 부재, 실제 손상을 각각 구분한다. |
+| [행 변경 준비](dev3-module-boundaries.md#row-write-budget)와 [큰 행 복사](dev3-row-overflow.md#read) | C는 각 단계가 상주를 보장하는 구간과 종료점을 표시한다. B는 복사 중 `FlushRequired`이면 임시 핀과 읽기 소유를 반납하고 유효 길이 0으로 반환한다. flush 후 같은 행을 다시 읽는다. A의 [예약 중 flush](dev3-row-overflow.md#c-entries)는 이미 기록한 예약·조각 수를 유지해 중복 할당을 피한다. 상주를 보장한 내부 구간에서 대상이 사라진 경우에는 기존 불변식 실패 처리를 유지한다. |
+| 취소·rollback·정리 | 전용 flusher가 진행할 수 있도록 대기 전 반환할 핀·잠금과 끝까지 보존할 예약을 나눈다. [Undo 담당](dev3-task-09-undo-rollback.md#algorithms)과 함께 변경 뒤에도 필요한 페이지를 확보할 수 있는지 점검한다. |
+
+실제 caller가 페이지 퇴거 뒤 같은 요청을 재개해 한 번만 성공하거나 원인에 맞게 실패하는지 확인한다. 직접 호출로 하위 전이만 통과한 결과는 상위 호출자의 재개 증거와 구분한다. 모든 시스템 페이지를 고정하는 대안을 택하면 교체 가능한 나머지 프레임만으로 정상 진행과 rollback이 가능한지 수치로 보여야 한다.
+
+### 08-4와 인덱스 형식 확정 전 검토할 소유권
+
+[08-3의 반환 조건](dev3-row-overflow.md#no-reader-race)은 다른 거래에 공개되지 않은 INSERT에 한정된다. 08-4에서는 [기존 원칙](#algorithms)대로 새 overflow 체인, 이전 체인, 변경 전 값을 담는 별도 Undo 조각을 구분한다. 교체된 이전 체인은 [로그에 기록하는 퇴역 담당](dev3-task-14-reclamation.md#algorithms)이 인계받는다. Undo가 이전 체인을 직접 참조하는 대안은 이 원칙과 충돌하므로 별도 D2 없이 적용하지 않는다.
+
+| 검토할 이력 | 확인할 불변식과 설계 산출물 |
+| --- | --- |
+| 독자가 이전 head 확보 → 다른 거래가 UPDATE·Commit → 정리 중 다음 조각 읽기 | 원본 latch를 놓기 전에 등록한 임시 핀이 어디까지 보호하는지 정한다. 다음 주소의 보호를 먼저 얻고 기존 핀을 놓는 순서, 중간에 flush가 필요할 때 같은 snapshot에서 다시 찾는 절차를 기록한다. 완전한 옛 값만 반환하며 서로 다른 세대의 조각을 합치지 않는다. |
+| 첫 문장 X→Y 성공 → 두 번째 문장 Y→Z에서 UNIQUE 중복 → 문장 rollback → 다른 거래가 같은 키 요청 | 두 번째 문장의 mark까지 되돌리면 행과 인덱스는 Y 상태다. 앞선 성공 문장의 효과와 거래 종료까지의 잠금은 남는다. 이전 token을 재사용하지 않는다. [문장 최종 UNIQUE](dev3-task-07-indexes.md)와 [잠금 위치](dev3-task-10-concurrency.md#review-adoption-20261104)를 함께 검토한다. 인덱스가 있는 실행은 일정 09의 실제 공급에 연결한다. |
+| 새 조각 일부만 설치한 상태에서 취소 또는 전체 rollback 중 CLR 직후 장애 → 복구 중 재장애 | 각 완결 그룹 뒤 새 체인·이전 체인·Undo 조각을 누가 보유하는지, 남은 복원 공간과 다음 UndoRef가 무엇인지 표로 남긴다. 복구는 미완료 거래 전체를 정리하며 완료한 보상을 이중 적용하지 않는다. |
+| 마지막 독자 종료 → 퇴역 목록 등록 → 같은 물리 주소에 flush 진행 중 재할당 요청 | 스냅샷·복원 의무·영속 참조·임시 핀뿐 아니라 flush claim과 DWB도 검사한다. 목록에 넣은 시점과 실제 Free, 새 incarnation의 INIT을 나누어 판정한다. 재사용 인수는 3.14.1 → 3.03.4 → 3.14.2 순서를 유지한다. |
+
+F05는 새 값·옛 값·Undo·인덱스·CLR의 실제 동시 점유량과 취소 뒤 남는 예약을 합산한다. [D3-ADOPT-02·04·05·07](../plans/dev3-test-plan.md#review-adoption-20261104)의 해당 변경 사례에 연결하며 격리·긴 읽기 정책은 [U2·U4 결정](../plans/project-direction.md#scope-002) 전까지 현재 의미를 따른다.

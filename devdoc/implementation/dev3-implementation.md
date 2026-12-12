@@ -1,5 +1,20 @@
 # DEV3 구현·검증 현황
 
+<a id="scope-002-baseline"></a>
+## 단일 인스턴스 확장 계획의 출발점
+
+2026-12-12 확인 · `main 9d453eb662919ac88d214facfdc57725901ebf5b`(PR #70 병합) · [후속 설계 순서](../plans/scope-002-design-plan.md#sequence)
+
+| 구분 | 이 커밋에 반영된 범위 | 남은 범위 |
+| --- | --- | --- |
+| DEV3 일정 | [V1 적립 대장](../plans/dev3-schedule-baseline.md#credit-ledger) 기준 **36/86일 = 41.86%**. 제한 DELETE·UPDATE, 08-1 트리 구조 변경, 08-2 커서·위치 힌트까지 반영 | [08-3·08-4 이후](../plans/dev3-schedule-baseline.md#items)와 제품 S1. 이 비율은 V1 작업 가중치에 한정한다. 새 목표 대비 진척률과 완료일은 미산정이다. |
+| 08-3 큰 행 | [O1 형식](../contracts/dev3-row-overflow.md#o1-record), [O2a 쓰기 전이](../contracts/dev3-row-overflow.md#o2a-record), [O2b 예약 취소·반환 전이](../contracts/dev3-row-overflow.md#o2b-record). 반환된 페이지는 퇴역 목록에 등록한다. | [O2c 재생·O2d 복구 기준 상태·O3 실제 경로·O4 프로세스 장애](../contracts/dev3-row-overflow.md#stages). 08-3은 O4 병합까지 적립 0이며 실제 페이지 재사용은 14-2다. |
+| 선행·상위 단계 | [단계별 인수 대장](../plans/stage-completion.json)에서 DEV0·1은 로컬 최소 검증, [DEV2](dev2-implementation.md)·[COMM](comm-implementation.md)은 부분 공급. [DEV4](dev4-implementation.md)는 독립 앞단과 모델 일부를 공급 | [PF04](../plans/dev2-pf04-resolution-plan.md)의 기존 실패, COMM C1 전체 인수, 실제 SQL에서 디스크까지의 실행과 Q1은 미해결이다. |
+
+이 표에는 기준 커밋 밖의 제안이나 별도 브랜치의 작업을 포함하지 않았다. 아래 구현 기록은 각각의 소스와 당시 결과에 한정한다.
+
+## 이전 구현 기록
+
 2026-11-04 [일정08 첫 구조 후보 공급](../evidence/dev3-tree-structure-20261104.md):
 부모 separator 삽입·child 제거, unary Collapse, leaf/internal 분할과 새 root의
 순수 이미지 후보를 구현했다. 신규 고유9개 선택 PASS·독립 D2/D1 ACCEPT다.

@@ -1,10 +1,10 @@
 # DEV3 큰 행 overflow chain — 쓰기·읽기·반환 설계
 
-2026-11-07 · `D3-ROW-OVERFLOW-001` · **설계(O0) 4판 / PR #66 추가 D2 검토 반영 / O1 형식 계층 구현·OVF-F PASS([§14](#o1-record), 독립 D2 4회차 ACCEPT) / O2a C 전이(Reserve·ChunkWrite·Forward·CLR·Prune) 구현·OVF-C01·C02 PASS([§15](#o2a-record)) / O2b–O4 NOT_RUN**
+2026-11-07 · `D3-ROW-OVERFLOW-001` · **설계(O0) 4판 / PR #66 추가 D2 검토 반영** · [O1 형식](#o1-record) · [O2a 쓰기 전이](#o2a-record) · [O2b 취소·반환 전이](#o2b-record) · [기준 커밋과 남은 작업](../implementation/dev3-implementation.md#scope-002-baseline)
 
 [overflow 표현](dev3-overflow-format.md) · [행 표현](dev3-row-format.md) · [행 owner R6·§5.4](dev3-task-06-tree-rows.md#algorithms) · [첫 Row profile](dev3-module-consumers.md#profile) · [WAL shape](dev3-module-consumers.md#row-shape) · [scope3 wire](dev3-module-consumers.md#row-scope3-wire) · [unlink retired 목록](dev3-tree-smo.md#empty-leaf-unlink) · [자원 정본](dev3-resource-bounds.md) · [목표 등급 SCOPE-002](../plans/project-direction.md#scope-002) · [일정 08-3](../plans/dev3-schedule-baseline.md#items) · [D2 1회차](../../module-gate/evidence/dev3-08-3-design/review-r1.md) · [D2 2회차](../../module-gate/evidence/dev3-08-3-design/review-r2.md) · [D2 3회차](../../module-gate/evidence/dev3-08-3-design/review.md)
 
-일정 08-3 "overflow chain 쓰기·읽기·반환"(2일, 1단위)의 설계다. 지금 Row 경로는 canonical 2,048 B를 넘는 행을 첫 효과 전에 `Unsupported`로 거절한다(A `encode_input`, C RowReserve의 `MIN_CANONICAL..=INLINE_ROW_BYTES`). [overflow 표현](dev3-overflow-format.md)의 head·chunk codec과 streaming 검산기는 있으나 실제 page 할당·WAL·소유·회수가 없다. 이 문서는 코드보다 먼저 그 형식·전이·비용·복구·시험·단계를 정한다. 제품 PASS가 아니다.
+일정 08-3 "overflow chain 쓰기·읽기·반환"(2일, 1단위)의 설계다. 설계 당시 Row 경로는 canonical 2,048 B를 넘는 행을 첫 효과 전에 `Unsupported`로 거절했다(A `encode_input`, C RowReserve의 `MIN_CANONICAL..=INLINE_ROW_BYTES`). [overflow 표현](dev3-overflow-format.md)의 head·chunk codec과 streaming 검산기는 있었고 실제 page 할당·WAL·소유·회수는 미구현이었다. 이 문서는 코드보다 먼저 그 형식·전이·비용·복구·시험·단계를 정한다. 제품 PASS가 아니다.
 
 2판은 D2 1회차의 필수 R1–R5를 반영했다. 1판이 "그대로"라고 적은 기존 불변식 가운데 실제 코드에서 새 전이를 거절하는 것(XTR1 revision, Job3·ledger·descriptor LSN 규칙, Base4 certificate·provenance, split·unlink 검산과 leaf 관측기)을 각각 바꾸는 규칙으로 정했고, 바꾸는 정본 문장은 [§13](#supersedes)에 모았다.
 

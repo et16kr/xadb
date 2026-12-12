@@ -1,6 +1,8 @@
 # DEV3 — 구현·병렬 개발·검증 계획
 
-2026-11-04 현재 후속 작업은 [DEV3-REVIEW-012 리뷰 채택과 일반화 준비](#review-adoption-20261104)다. PR #49의 제한 UPDATE와 PR #50의 재검토까지 수신했다. 아래 과거 결정·실행 기록은 보존하며, 이번 변경은 실행 순서·설계 산출물·인수 조건의 계획이다.
+2026-12-12 [단일 인스턴스 확장 설계와 구현 순서](scope-002-design-plan.md#sequence)는 08-3의 남은 단계와 병행할 설계, 08-4·09의 형식 확정 전에 필요한 결정, 11 이후의 동시성·복구 인계를 정리한다. [구현 기준점](../implementation/dev3-implementation.md#scope-002-baseline)과 [예정 검증 사례](dev3-test-plan.md#scope-002-cases)를 함께 본다.
+
+2026-11-04 당시 후속 작업은 [DEV3-REVIEW-012 리뷰 채택과 일반화 준비](#review-adoption-20261104)였다. PR #49의 제한 UPDATE와 PR #50의 재검토까지 수신했다. 아래 과거 결정·실행 기록은 보존하며, 당시 변경은 실행 순서·설계 산출물·인수 조건의 계획이다.
 
 2026-10-20 · **DEV3-DESIGN-003·REVIEW-004–008 ACCEPTED / 실제 disk path·전체 단계 모델·S1 NOT_RUN**
 

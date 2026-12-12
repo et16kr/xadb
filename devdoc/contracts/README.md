@@ -1,12 +1,14 @@
 # 기능 계약
 
-- [DEV3 tree SMO 연결 설계](dev3-tree-smo.md) — 일정08의 완결 root/child split, scope4·Structural owner·nonempty INIT provenance 제안. live F05·원 pool 설치·복구·fault 인수 미완료.
+[구현 기준점](../implementation/dev3-implementation.md#scope-002-baseline) · [일반 행 변경 전 설계할 사항](../plans/scope-002-design-plan.md#sequence)
+
+- [DEV3 tree SMO 연결 설계](dev3-tree-smo.md) — 일정 08-1의 분할·빈 리프 제거·루트 축소와 [프로세스 장애 검증](dev3-tree-smo.md#unlink-u4).
 
 - [DEV3 모듈 독립 개발의 소유·소비 경계](dev3-module-boundaries.md) · [두 제품 소비자](dev3-module-consumers.md) — M2 D2 ACCEPTED. 제한 port·공통 공급, 첫 INSERT와 snapshot point-read/cursor의 명세·독립 fixture 설계 채택; C0 borrowed codec 부분공급·공통 공급 전체와 제품 인수 미완료. [Missing Row 참조 이동](dev3-visibility-retirement.md#row-missing-traversal) · [statement/cursor F02](dev3-task-06-tree-rows.md#module-statement-cursor) · [자원 배정](dev3-resource-bounds.md#row-missing-module-budget).
-- [DEV3 Row DELETE 첫 경로](dev3-row-delete.md) — 2026-11-03 설계 동결, D2 ACCEPTED(3회차). committed·Prune된 행 하나의 tombstone 삭제, 새 opcode 8·9·23, Job3 효과 byte, delete U와 Undo 검증 두 진입, leaf 복원 공간 예약; 제품·시험 NOT_RUN.
-- [DEV3 Row UPDATE 첫 경로](dev3-row-update.md) — 2026-11-04 설계 동결, D2 ACCEPTED(2회차). committed·Prune된 행 하나의 값 교체(크기 변화 포함), 새 opcode 10·13·24, Job3 효과 2와 새 cell C', delete U와 같은 형식의 update U, 넓힌 leaf 예약, 다른 거래의 UPDATE 행 판정. 2단계(C 형식·전이층, RUP-F·RUP-C, 효과2 소비자 명시 거절) 구현; 제품 경로(07-3)·native(07-4) NOT_RUN.
-- [DEV3 SMO를 건너는 stable cursor와 locator](dev3-cursor-locator.md) — 2026-11-07, 일정 08-2. cursor 불변식 C1–C7과 실제 split·unlink·root 축소 사이의 cursor 시험 CUR-B01·B02·CUR-J01..J05 PASS(제품 변경 없음), locator 설계 L1–L10(세션 원에 묶인 8,192 entry·1 MiB 이하 hint, revision이 같을 때만 internal route 생략); locator 구현·LOC 시험은 08-2b. D2 대기.
-- [DEV3 큰 행 overflow chain — 쓰기·읽기·반환](dev3-row-overflow.md) — 2026-11-07, 일정 08-3 설계(O0) 3판. 2,049..131,072 B 행의 INSERT가 chunk를 뒤에서 앞으로 한 그룹에 하나씩 쓰고(ChunkWrite), Forward가 chain을 검산해 head 64 B 행을 넣으며, B가 caller output에 materialize하고, rollback·loser가 chain을 XTR1 retired 목록으로 반환(OverflowCancel·ChainRetire). D2 1회차 CONDITIONAL의 필수 5(XTR1 revision, Job3·ledger LSN, Base4 role, SMO 검산·inline 지점, opcode 산술·role)와 2회차 CONDITIONAL의 필수 2(provenance role 7을 CREATE pair로 읽는 Base4 소비자, Job 표의 projection 칸) 반영, 3회차 ACCEPT. O1(형식·순수 codec, OVF-F01..F06) 구현, 제품 경로는 아직 overflow를 거절.
+- [DEV3 Row DELETE 첫 경로](dev3-row-delete.md) — 일정 06의 단일 행 삭제, [제품 경로와 복구](dev3-row-delete.md#implementation-2b2) · [프로세스 장애 검증](dev3-row-delete.md#implementation-3).
+- [DEV3 Row UPDATE 첫 경로](dev3-row-update.md) — 일정 07의 단일 행 값 교체, [제품 경로와 복구](dev3-row-update.md#implementation-3) · [프로세스 장애 검증](dev3-row-update.md#implementation-4).
+- [DEV3 SMO를 건너는 stable cursor와 locator](dev3-cursor-locator.md) — 일정 08-2의 구조 변경 중 커서 재개와 [위치 힌트 구현 범위](dev3-cursor-locator.md#implementation-2b).
+- [DEV3 큰 행 overflow chain — 쓰기·읽기·반환](dev3-row-overflow.md) — 일정 08-3의 2,049~131,072바이트 INSERT 설계와 [단계별 범위](dev3-row-overflow.md#stages) · [O2b 반환 전이 기록](dev3-row-overflow.md#o2b-record).
 
 - [DEV3 첫 Catalog CREATE](dev3-catalog-create.md) — 원 owner의 실제 CREATE·Commit·복구 결합 D2 채택; 제품 효과·인수 미완료. [Root v2](dev3-create-root-format.md) · [Job v2](dev3-create-job-format.md) · [group scope2](dev3-create-group-format.md) · [base v3](dev3-create-recovery-base.md) · [visibility·회수](dev3-visibility-retirement.md).
 

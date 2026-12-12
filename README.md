@@ -1,12 +1,10 @@
 # XADB
 
-현재 후속 작업은 [F7 disk API 현재 주석 정정](devdoc/evidence/module-independence-survey-20261026.md#f7-current-comments)이다. F0–F5는 병합됐다. [F6-a WAL 재검증 비용 정적 조사·측정 계획](devdoc/evidence/f6-wal-revalidation-survey-20261102.md)은 사용자 D03 결정에 따라 코드 읽기와 측정 계획만 작성했다. 사용자는 측정을 live Row retirement(DEV3) 공급 뒤로 미뤘고, 측정과 F6-b는 그때 별도 단위다. 후속 계획 전체 상태는 [devdoc 안내](devdoc/README.md)를 따른다.
-
-F2 공통 변경의 최소 계약 시험 선택을 구현·검증했고 독립 D1/D2 검토를 통과했다. [실행 범위와 증거](devdoc/evidence/module-independence-survey-20261026.md#f2-contract-selection)를 따른다.
-
 XADB는 **오픈소스 DBMS를 참고하여, AI가 이해하고 개발하기 좋은 DBMS를 AI agent로 만들 수 있는지 시험하는 저장소**입니다. 현재는 초기 개발 단계입니다.
 
 최종 목표는 Linux에서 Rust로 구현하는 디스크 기반 관계형 DBMS입니다. 폭넓은 기능과 기본 성능, 이해·수정·검증하기 좋은 구조를 함께 추구합니다. 전체 제품 인수는 미완료이며, 기능별 범위와 결과는 [현재 구현과 실행 상태](devdoc/implementation/README.md)에서 확인합니다.
+
+[개발 문서 안내](devdoc/README.md)에서 시작합니다. [DEV3 구현 현황](devdoc/implementation/dev3-implementation.md#scope-002-baseline)은 기준 커밋까지 확인된 범위를, [단일 인스턴스 확장 계획](devdoc/plans/scope-002-design-plan.md)은 큰 행·대형 거래·장애 전환을 어떤 순서로 설계하고 검증할지 설명합니다.
 
 ## 설계·개발 원칙
 
@@ -67,3 +65,5 @@ git config --local core.hooksPath scripts/git-hooks
 `git push`는 전송할 commit의 Rust 포맷·Clippy·문서 검사를 수행합니다. 기존 훅은 보존·연결하며 [push 검사 규칙](devdoc/policies/documentation-policy.md#push-gate)을 따릅니다.
 
 기존 개발 파일을 독립 저장소로 이관했으며 이전 Git 이력과 실행 결과는 승계하지 않습니다. [이관 기록](devdoc/history/project-migration.md)
+
+모듈 분리 후의 작업 기록은 [F2 공통 계약 시험 선택](devdoc/evidence/module-independence-survey-20261026.md#f2-contract-selection) · [F6 WAL 재검증 조사와 계수](devdoc/evidence/f6-wal-revalidation-survey-20261102.md) · [F7 디스크 API 주석 정정](devdoc/evidence/module-independence-survey-20261026.md#f7-current-comments)에서 확인합니다.

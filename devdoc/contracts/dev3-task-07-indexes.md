@@ -194,3 +194,17 @@ F03의 typed row 이력에서 key tuple과 visible presence를 독립 생성한�
 F04에는 presence append/apply·각 CLR·build staging/namespace·catalog 공개의 실제 cut과 외부 관측을, F05에는 key lock 수·batch/scan 재시도·동시 생존 workspace·run/fan-in/FD·forward/rollback/build cleanup 예약표를 고정한다. F06은 DEV2 경로의 reuse/adapt/DEV2-only/new를 실제 symbol별로 기록하고 F07은 공통 tree/transaction/catalog와 전용 index 구현 경로의 단일 소유를 정한다.
 
 문서 작성 담당은 `/root/dev3_specs_review`다. 본 작성자는 이 문서를 독립 승인하지 않는다. 설계 채택 여부와 별도 검토 결과는 [공통 결정 기록](dev3-task-designs.md#decision)에 통합하며 실제 제품·인수 실행 상태는 [구현 기록](../implementation/dev3-implementation.md#dev3-work-breakdown)에 남긴다.
+
+<a id="scope-002-index"></a>
+## 일정 09·10의 행 식별과 인덱스 공개
+
+2026-12-12 · [단일 인스턴스 확장 계획](../plans/scope-002-design-plan.md#sequence)의 A5 설계 입력이다. §5의 오프라인 생성과 현재 테이블 안에서의 RowId 의미를 유지한다. [카탈로그](dev3-task-08-catalog-ddl.md)와 함께 후보를 검토할 때 기존 보장이 어느 단계에서 필요한지 다음 이력으로 확인한다.
+
+| 이력 | 구별해야 할 상태와 결과 |
+| --- | --- |
+| SQL 비교 → 인덱스 검색 → 변경 후 키 충돌 | [DEV4 타입 규칙](dev4-sql-design.md#values)으로 정규화한 입력을 독립적으로 비교한다. 빈 문자열과 빈 바이너리, 후행 공백, 부분 NULL과 전체 NULL을 포함한다. 검색 순서, SQL 조건의 참·거짓·미정, UNIQUE 예외를 각각 확인한다. |
+| 인덱스 생성 중 대상 테이블 변경 | 대상 테이블의 변경만 막는 후보에서는 진행 중인 변경을 마치는 시점과 새 변경을 막는 시점 사이에 누락이 없어야 한다. 다른 테이블의 쓰기와 기존 거래의 취소가 진행되는지 확인한다. 대상 변경까지 허용한다면 기준 시점 이후 변경·취소를 따라잡아 공개 직전 최종 키 집합을 검증하는 절차가 추가로 필요하다. |
+| 공개 시도 전 취소, 공개 직후 응답 유실, 같은 이름으로 재생성 | 별도 이력으로 나누어 비교한다. 공개 전 객체는 조회 계획에서 제외한다. 공개 시도 뒤 결과가 불명인 객체는 복구 판정까지 보존한다. 같은 이름을 다시 사용해도 이전 객체·스키마 세대의 접근 권한과 위치 힌트를 새 객체에 적용하지 않는다. |
+| 행 이동 중 과거 독자 → 새 키 검색 → 취소·장애 | [PART-05·07·08](../plans/feature-design-inventory.md)의 후속 입력이다. 파티션이 바뀌어도 같은 논리 식별자를 유지하는 안과 세대별 위치 대응을 두는 안을 비교한다. 한 시점의 전체 스캔과 지역·전역 인덱스가 같은 행을 한 번씩 가리켜야 한다. 이동을 되돌리면 이전 위치와 키를 함께 복원한다. |
+
+형식 확정 전에는 테이블 세대와 RowId의 조합이 유효한 범위, 이동 시 참조를 해석할 담당, 오래된 참조의 거절 또는 재탐색 조건을 기록한다. 새 파티션 형식이나 온라인 생성 방식은 여기서 채택하지 않는다. 생성 중 정지 범위는 [운영 작업별 비교](../plans/scope-002-design-plan.md#availability)에 연결한다.
